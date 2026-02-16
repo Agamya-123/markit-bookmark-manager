@@ -10,7 +10,6 @@ A beautiful, full-stack bookmark management application built with Next.js 15, S
 ## ✨ Features
 
 ### Core Functionality
-
 - 🔐 **Secure Authentication** - Email/password authentication with Supabase
 - 📚 **Bookmark Management** - Add, edit, delete, and organize bookmarks
 - 🔍 **Real-time Search** - Instantly search through your bookmarks
@@ -20,7 +19,6 @@ A beautiful, full-stack bookmark management application built with Next.js 15, S
 - 🖼️ **Screenshot Previews** - Automatic website screenshots for visual recognition
 
 ### User Experience
-
 - 🌓 **Dark/Light Mode** - Beautiful dark mode with smooth transitions
 - 📱 **Fully Responsive** - Works flawlessly on mobile, tablet, and desktop
 - 🎨 **Modern UI** - Clean, intuitive interface with smooth animations
@@ -29,7 +27,6 @@ A beautiful, full-stack bookmark management application built with Next.js 15, S
 - ⚡ **Real-time Updates** - Changes sync instantly across devices
 
 ### Technical Highlights
-
 - 🚀 **Server-Side Rendering** - Fast initial page loads with Next.js 15
 - 💾 **PostgreSQL Database** - Robust data storage with Supabase
 - 🔄 **Real-time Subscriptions** - Live updates using Supabase Realtime
@@ -37,31 +34,9 @@ A beautiful, full-stack bookmark management application built with Next.js 15, S
 - 🎨 **Tailwind CSS** - Utility-first styling with custom design system
 - 📦 **Optimized Build** - Production-ready with code splitting
 
-## 🚀 Live Demo
-
-**[View Live Application →](YOUR_DEPLOYMENT_URL_HERE)**
-
-## 📸 Screenshots
-
-### Desktop View
-
-![Desktop Dashboard](screenshots/desktop-dashboard.png)
-*Clean, organized dashboard with grid view*
-
-### Mobile View
-
-![Mobile Interface](screenshots/mobile-view.png)
-*Fully responsive mobile experience*
-
-### Dark Mode
-
-![Dark Mode](screenshots/dark-mode.png)
-*Beautiful dark mode interface*
-
 ## 🛠️ Tech Stack
 
 ### Frontend
-
 - **Framework**: Next.js 15 (App Router)
 - **Language**: TypeScript 5.0
 - **Styling**: Tailwind CSS 3.4
@@ -69,21 +44,12 @@ A beautiful, full-stack bookmark management application built with Next.js 15, S
 - **State Management**: React Hooks
 
 ### Backend
-
 - **Database**: Supabase (PostgreSQL)
 - **Authentication**: Supabase Auth
 - **Real-time**: Supabase Realtime
-- **Storage**: Supabase Storage (for future file uploads)
-
-### DevOps
-
-- **Deployment**: Vercel
-- **Version Control**: Git & GitHub
-- **Package Manager**: npm
+- **Storage**: Supabase Storage
 
 ## 📋 Prerequisites
-
-Before you begin, ensure you have:
 
 - Node.js 18+ installed
 - npm or yarn package manager
@@ -95,8 +61,8 @@ Before you begin, ensure you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/bookmark-app.git
-cd bookmark-app
+git clone https://github.com/Agamya-123/markit-bookmark-manager.git
+cd markit-bookmark-manager
 ```
 
 ### 2. Install Dependencies
@@ -164,7 +130,7 @@ NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Replace with your actual Supabase credentials from Step 3.
+Replace with your actual Supabase credentials.
 
 ### 6. Run the Development Server
 
@@ -174,71 +140,34 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 🚢 Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. **Push to GitHub**:
-
-```bash
-git add .
-git commit -m "Initial commit"
-git push origin main
-```
-
-2. **Deploy on Vercel**:
-
-   - Go to [vercel.com](https://vercel.com)
-   - Click "New Project"
-   - Import your GitHub repository
-   - Add environment variables:
-     - `NEXT_PUBLIC_SUPABASE_URL`
-     - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - Click "Deploy"
-3. **Done!** Your app will be live in ~2 minutes
-
-### Alternative: Deploy to Netlify
-
-```bash
-npm run build
-```
-
-Then drag the `.next` folder to Netlify's deploy interface.
-
 ## 🎯 Usage Guide
 
 ### Adding a Bookmark
-
 1. Click the "Add New" button
 2. Paste or type the URL
 3. Optionally add a title and select a category
 4. Click "Save Bookmark"
 
 ### Organizing Bookmarks
-
 - **Favorite**: Click the star icon
 - **Archive**: Click the archive icon
 - **Edit**: Click the edit icon
 - **Delete**: Click the delete icon
 
 ### Searching
-
 - Use the search bar at the top
 - Search works across titles, URLs, and categories
 
 ### Viewing Modes
-
 - **Grid View**: Visual card layout with screenshots
 - **List View**: Compact list for quick scanning
 
 ## 🐛 Problems Faced & Solutions
 
 ### Problem 1: Mobile Action Menu Visibility
-
 **Issue**: Action buttons (edit, delete, archive, favorite) were cut off or not visible on mobile devices, especially in List View.
 
-**Solution**:
-
+**Solution**: 
 - Implemented a modal-style action menu that renders as a fixed overlay on mobile
 - Used a three-dot trigger button that opens a centered menu with full visibility
 - Added proper z-index layering and backdrop blur for better UX
@@ -249,11 +178,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 2: Paste Functionality in Add Modal
-
 **Issue**: Users couldn't paste URLs into the "Add New Bookmark" modal input field.
 
 **Solution**:
-
 - Removed conflicting event handlers that were blocking paste events
 - Added `stopPropagation` to modal content to prevent backdrop clicks from interfering
 - Simplified input handling to use native browser paste behavior
@@ -264,11 +191,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 3: Real-time Updates Causing Duplicates
-
 **Issue**: When adding bookmarks, real-time subscriptions sometimes created duplicate entries in the UI.
 
 **Solution**:
-
 - Added duplicate checking in the real-time INSERT handler
 - Used `prev.some(b => b.id === payload.new.id)` to prevent duplicates
 - Implemented optimistic UI updates for better perceived performance
@@ -278,11 +203,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 4: Dark Mode Flickering
-
 **Issue**: Dark mode would flicker on page load, showing light mode briefly.
 
 **Solution**:
-
 - Used Tailwind's `dark:` variant with system preference detection
 - Applied dark mode classes at the root level
 - Ensured consistent color variables across components
@@ -292,11 +215,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 5: Screenshot Loading Performance
-
 **Issue**: Loading many bookmark screenshots simultaneously caused slow page loads.
 
 **Solution**:
-
 - Used lazy loading with Next.js Image component
 - Implemented fallback icons for failed screenshot loads
 - Added loading states and skeleton screens
@@ -307,11 +228,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 6: Responsive Layout Breakpoints
-
 **Issue**: Layout didn't adapt well between tablet and desktop sizes.
 
 **Solution**:
-
 - Defined clear breakpoints using Tailwind's responsive prefixes
 - Mobile-first approach with progressive enhancement
 - Tested on multiple device sizes (iPhone, iPad, Desktop)
@@ -322,11 +241,9 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ---
 
 ### Problem 7: Authentication State Management
-
 **Issue**: User authentication state wasn't persisting across page refreshes.
 
 **Solution**:
-
 - Implemented server-side session checking with Supabase
 - Used Next.js middleware for protected routes
 - Added proper error handling for expired sessions
@@ -339,7 +256,7 @@ Then drag the `.next` folder to Netlify's deploy interface.
 ## 📁 Project Structure
 
 ```
-bookmark-app/
+markit-bookmark-manager/
 ├── src/
 │   ├── app/
 │   │   ├── login/
@@ -379,11 +296,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Your Name**
-
-- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/YOUR_PROFILE)
-- Portfolio: [yourwebsite.com](https://yourwebsite.com)
+**Agamya**
+- GitHub: [@Agamya-123](https://github.com/Agamya-123)
 
 ## 🙏 Acknowledgments
 
@@ -391,11 +305,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [Supabase](https://supabase.com/) - Backend as a Service
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - [Material Symbols](https://fonts.google.com/icons) - Beautiful icons
-- [Vercel](https://vercel.com/) - Deployment platform
-
-## 📧 Contact
-
-For questions or feedback, please open an issue or contact me at your.email@example.com
 
 ---
 
